@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fourier: a recipe of waves</title>
+<meta name="description" content="A drawing, a sound and a picture are each a recipe of waves. Change the recipe and see or hear what happens.">
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+
+<header>
+  <h1>Fourier</h1>
+  <div role="tablist" aria-label="What to take apart">
+    <button role="tab" id="tab-line" aria-controls="line" aria-selected="true">Line</button>
+    <button role="tab" id="tab-sound" aria-controls="sound" aria-selected="false" tabindex="-1">Sound</button>
+    <button role="tab" id="tab-picture" aria-controls="picture" aria-selected="false" tabindex="-1">Picture</button>
+  </div>
+</header>
+
+<main>
+  <section id="line" role="tabpanel" aria-labelledby="tab-line">
+    <p class="lead">Draw a line. Turning circles draw it again, and below is the recipe: one bar for each circle.</p>
+    <div class="tools"><span id="shapes"></span><button id="line-play">Pause</button></div>
+    <canvas id="board" class="stage" aria-label="Board to draw on. The buttons above draw ready shapes."></canvas>
+    <label class="slider">Strongest circles <input id="line-count" type="range" min="1" max="100" value="42"><output></output></label>
+    <canvas id="line-recipe" class="recipe" role="img" aria-label="Size of each circle, by how fast and which way it turns"></canvas>
+    <p class="axis"><span>turning left, fast</span><span>still</span><span>turning right, fast</span></p>
+    <p class="note" id="line-note" role="status"></p>
+  </section>
+
+  <section id="sound" role="tabpanel" aria-labelledby="tab-sound" hidden>
+    <p class="lead">Draw one wave, or pull the bars. Each bar is an overtone. Press a note to hear them together.</p>
+    <div class="tools"><span id="waves"></span></div>
+    <canvas id="wave" class="stage low" aria-label="One wave of the sound. Draw on it to change it, or use the overtones below."></canvas>
+    <div id="keys" role="group" aria-label="Notes"></div>
+    <div id="overtones" role="group" aria-label="Overtones"></div>
+    <p class="axis"><span>the note itself</span><span>16 times as fast</span></p>
+    <p class="note" id="sound-note" role="status"></p>
+  </section>
+
+  <section id="picture" role="tabpanel" aria-labelledby="tab-picture" hidden>
+    <p class="lead">A picture is a sum of striped patterns. The right side shows how strong each one is. <strong>Two dots there make the stripes on the left. Rub them out.</strong></p>
+    <div class="tools"><button id="striped">Striped mountains</button><button id="plain">Mountains</button><button id="open">Open a picture</button><button id="again">Bring all waves back</button><input id="file" type="file" accept="image/*" hidden></div>
+    <div class="pair">
+      <figure><canvas id="photo" width="256" height="256" role="img" aria-label="The picture made from the waves that are left"></canvas><figcaption>Picture</figcaption></figure>
+      <figure><canvas id="dots" width="256" height="256" tabindex="0" aria-label="Strength of every wave. Rub with the pointer to remove waves. With the keyboard: arrows move, space rubs."></canvas><figcaption>Its waves: slow in the middle, fast at the edge</figcaption></figure>
+    </div>
+    <label class="slider">Strongest waves <input id="keep" type="range" min="0" max="100" value="100"><output></output></label>
+    <p class="note" id="picture-note" role="status"></p>
+  </section>
+</main>
+
+<footer><p>By Sushan Adhikari. Your drawings and pictures stay in this browser. <a href="https://github.com/Sushan-Adhikari/fourier">Code and how it works</a></p></footer>
+<script type="module" src="app.js"></script>
+</html>
