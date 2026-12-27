@@ -10,6 +10,7 @@ A drawing, a sound and a picture are each a recipe of waves. Here you can change
 
 - **Line**: draw something, and turning circles draw it again. Every bar is one circle. Press it to take the circle out.
 - **Sound**: draw one wave or pull the overtones, then press a note to hear it.
+- **[Idea](https://sushan-adhikari.github.io/fourier/#idea)**: why it works, with small experiments: finding one wave in a mix, corners, and the fast way.
 - **Picture**: the right side shows the strength of all 65,536 waves in the picture on the left. Two dots make the stripes. Rub them out, and the stripes are gone. You can open your own picture, which stays in your browser.
 
 ![A picture with stripes, and its waves with two bright dots](picture.png)

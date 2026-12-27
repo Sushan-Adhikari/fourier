@@ -7,6 +7,8 @@ const random = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
 const noise = (n) => Float64Array.from({ length: n }, () => random() * 2 - 1);
 const near = (a, b, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} is not ${b}`);
 
+import { mix, share, square, MIX } from '../web/idea.js';
+
 test('the fast way gives the same as the definition', () => {
   for (const n of [1, 2, 8, 64]) {
     const a = noise(n), b = noise(n), re = a.slice(), im = b.slice();
@@ -62,4 +64,13 @@ test('a picture: waves are kept in pairs, and rubbing out two dots removes strip
   const few = strongest(s, 0.05);
   few.forEach((k, i) => assert.equal(k, few[opposite(i, n)]));
   assert.ok(Math.abs(few.reduce((a, b) => a + b) - 0.05 * n * n) <= 2);
+});
+
+test('the experiments on the Idea tab show what the text says', () => {
+  for (let k = 1; k <= 12; k++) assert.ok(Math.abs(share(k) - (MIX.find((w) => w.speed === k)?.strength ?? 0)) < 1e-9, `speed ${k}`);
+  assert.ok(Math.abs(mix(0)) < 1e-12);
+  for (const count of [5, 20, 60]) { // the peak beside a jump stays at about 9% of the jump
+    const top = Math.max(...Array.from({ length: 8000 }, (_, i) => sound(square(count), i / 8000)));
+    assert.ok(top > 1.17 && top < 1.2, `${count} waves: ${top}`);
+  }
 });

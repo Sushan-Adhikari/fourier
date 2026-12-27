@@ -1,4 +1,5 @@
 import { circles, joints, resample, overtones, sound, spectrum, strongest, picture, opposite } from './fourier.js';
+import { openIdea } from './idea.js';
 
 const $ = (id) => document.getElementById(id);
 const BLUE = '#2a46e0', RED = '#ff5a4d', BOTH = '#2a1944', PALE = '#cfd7fb', TAU = 2 * Math.PI;
@@ -35,10 +36,11 @@ function openTab(tab, focus) {
   if (focus) tab.focus();
   history.replaceState(null, '', '#' + tab.getAttribute('aria-controls'));
   silence();
+  if (tab.id === 'tab-idea') openIdea();
 }
 tabs.forEach((t, i) => {
   t.onclick = () => openTab(t);
-  t.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) openTab(tabs[(i + d + 3) % 3], true); };
+  t.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) openTab(tabs[(i + d + tabs.length) % tabs.length], true); };
 });
 
 // ---------- Line ----------

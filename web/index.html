@@ -13,6 +13,7 @@
     <button role="tab" id="tab-line" aria-controls="line" aria-selected="true">Line</button>
     <button role="tab" id="tab-sound" aria-controls="sound" aria-selected="false" tabindex="-1">Sound</button>
     <button role="tab" id="tab-picture" aria-controls="picture" aria-selected="false" tabindex="-1">Picture</button>
+    <button role="tab" id="tab-idea" aria-controls="idea" aria-selected="false" tabindex="-1">Idea</button>
   </div>
 </header>
 
@@ -47,8 +48,47 @@
     <label class="slider">Strongest waves <input id="keep" type="range" min="0" max="100" value="100"><output></output></label>
     <p class="note" id="picture-note" role="status"></p>
   </section>
+  <section id="idea" role="tabpanel" aria-labelledby="tab-idea" hidden>
+    <p class="lead">In 1807 Joseph Fourier claimed that any curve can be made of simple waves. That sounded wrong to some of the best mathematicians of his time. Here is why it works.</p>
+
+    <h2>How to find one wave in a mix</h2>
+    <p>Three waves are mixed. To find out whether a certain wave is one of them, multiply the mix by it and take the average. Where both point the same way, the result is above the line (blue). Where they disagree, it is below (red). Only a wave that is really in the mix agrees with it more often than not.</p>
+    <label class="slider">Test wave <input id="test" type="range" min="1" max="12" value="4"><output id="test-out"></output></label>
+    <svg id="match" viewBox="0 -10 680 355" role="img" aria-label="The mix, a test wave, and the two multiplied"></svg>
+    <p class="note" id="match-says" role="status"></p>
+
+    <h2>The same in one line</h2>
+    <p>The transform does this for all speeds <i>k</i> at once. It takes in <i>N</i> numbers <i>x</i> and gives back <i>N</i> strengths <i>X</i>. The second line goes back, and nothing is lost on the way.</p>
+    <math display="block"><msub><mi>X</mi><mi>k</mi></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>N</mi><mo>−</mo><mn>1</mn></mrow></munderover><msub><mi>x</mi><mi>n</mi></msub><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>π</mi><mi>i</mi><mi>k</mi><mi>n</mi><mo>/</mo><mi>N</mi></mrow></msup></math>
+    <math display="block"><msub><mi>x</mi><mi>n</mi></msub><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>N</mi><mo>−</mo><mn>1</mn></mrow></munderover><msub><mi>X</mi><mi>k</mi></msub><msup><mi>e</mi><mrow><mn>2</mn><mi>π</mi><mi>i</mi><mi>k</mi><mi>n</mi><mo>/</mo><mi>N</mi></mrow></msup></math>
+    <p>The strange part with <i>e</i> is only a point that walks around a circle. It holds a cosine and a sine together, so it finds a wave no matter where it starts:</p>
+    <math display="block"><msup><mi>e</mi><mrow><mi>i</mi><mi>θ</mi></mrow></msup><mo>=</mo><mi>cos</mi><mspace width="0.2em"/><mi>θ</mi><mo>+</mo><mi>i</mi><mspace width="0.2em"/><mi>sin</mi><mspace width="0.2em"/><mi>θ</mi></math>
+    <p>That is why the line on the first tab is drawn by turning circles. Each point is one number, <i>x</i> + <i>iy</i>, each speed <i>k</i> is one circle, and the size of <i>X</i> is its radius.</p>
+
+    <h2>Why corners need many waves</h2>
+    <p>Waves are round and a corner is not. Each new wave repairs a part of what the others left over.</p>
+    <label class="slider">Waves <input id="odd" type="range" min="1" max="60" value="5"><output id="odd-out"></output></label>
+    <svg id="corner" viewBox="0 0 680 220" role="img" aria-label="A square wave and the sum of its first waves"></svg>
+    <p class="note" id="corner-says" role="status"></p>
+
+    <h2>The fast way</h2>
+    <p>Done as written, every strength needs all numbers, which is <i>N</i> times <i>N</i> steps. But the numbers at even places and those at odd places are two smaller problems of the same kind, <i>E</i> and <i>O</i>, and each of their answers can be used twice:</p>
+    <math display="block"><msub><mi>X</mi><mi>k</mi></msub><mo>=</mo><msub><mi>E</mi><mi>k</mi></msub><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>π</mi><mi>i</mi><mi>k</mi><mo>/</mo><mi>N</mi></mrow></msup><msub><mi>O</mi><mi>k</mi></msub></math>
+    <math display="block"><msub><mi>X</mi><mrow><mi>k</mi><mo>+</mo><mi>N</mi><mo>/</mo><mn>2</mn></mrow></msub><mo>=</mo><msub><mi>E</mi><mi>k</mi></msub><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>π</mi><mi>i</mi><mi>k</mi><mo>/</mo><mi>N</mi></mrow></msup><msub><mi>O</mi><mi>k</mi></msub></math>
+    <p>Halve again and again, until single numbers are left. Eight numbers then need three rounds:</p>
+    <svg id="fast" viewBox="0 0 680 285" role="img" aria-label="Eight numbers in the order 0, 4, 2, 6, 1, 5, 3, 7 are joined in pairs in three rounds"></svg>
+    <p>For the 65,536 points of a picture this is about a million steps (<i>N</i> log₂ <i>N</i>) instead of four billion. Cooley and Tukey published it in 1965. Without it, this page could not follow your finger.</p>
+
+    <h2>What the three tabs share</h2>
+    <ol class="way"><li><b>Numbers</b>points of a line, heights of a sound, or brightness</li><li><b>Transform</b>finds the strength of every wave</li><li><b>Recipe</b>you change it, by taking waves out or making them louder</li><li><b>Way back</b>the waves are added up again</li></ol>
+    <p>A picture does this twice, first for every row and then for every column. Its waves are stripes, and the two bright dots on the third tab are the one stripe pattern that disturbs it.</p>
+
+    <h2>Where it is used, and what is missing here</h2>
+    <p>MRI scanners measure the waves of a picture and calculate the picture from them. Phones and Wi-Fi send many waves side by side and separate them this way. JPEG and MP3 use a close relative, which only has cosines, and drop the waves that people hardly notice.</p>
+    <p>The transform says which waves are there, but not when. For music or speech one cuts the sound into short pieces and transforms each one. A recording of your own voice, shown like that, would be a good next step for this page.</p>
+  </section>
 </main>
 
-<footer><p>By Sushan Adhikari. Your drawings and pictures stay in this browser. <a href="https://github.com/Sushan-Adhikari/fourier">Code and how it works</a></p></footer>
+<footer><p>By Sushan Adhikari. Your drawings and pictures stay in this browser. <a href="https://github.com/Sushan-Adhikari/fourier">Code and tests</a></p></footer>
 <script type="module" src="app.js"></script>
 </html>
